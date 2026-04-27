@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuahCeria - Preview UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #FF6B9D;
+    --primary-light: #FFB3CC;
+    --primary-dark: #E84B7E;
+    --secondary: #FFC93C;
+    --accent: #6BCB77;
+    --apple: #E63946;
+    --banana: #FFC93C;
+    --orange: #FF9F1C;
+    --grape: #8338EC;
+    --watermelon: #06D6A0;
+    --strawberry: #FF4D6D;
+    --mango: #FFB627;
+    --blueberry: #4361EE;
+    --kiwi: #80B918;
+    --avocado: #6A994E;
+    --papaya: #FF6B35;
+    --dragon: #FF1493;
+
+    --mode-guess: #FF6B9D;
+    --mode-color: #FFC93C;
+    --mode-sound: #6BCB77;
+    --mode-puzzle: #4D96FF;
+    --mode-benefits: #FF9F1C;
+    --mode-catch: #C780FA;
+    --mode-memory: #06D6A0;
+
+    --bg: #FFF9F5;
+    --surface: #FFFFFF;
+    --surface-variant: #FFF4E6;
+    --border: #FFE4CC;
+    --text-primary: #2D1B4E;
+    --text-secondary: #6B5B7B;
+    --text-tertiary: #9B8AAB;
+
+    --gold: #FFD700;
+    --star-shine: #FFF59D;
+
+    --shadow-soft: 0 8px 24px rgba(45, 27, 78, 0.10);
+    --shadow-medium: 0 14px 36px rgba(45, 27, 78, 0.14);
+    --shadow-strong: 0 22px 52px rgba(45, 27, 78, 0.20);
+    --shadow-pink: 0 14px 44px rgba(255, 107, 157, 0.40);
+    --shadow-gold: 0 12px 40px rgba(255, 215, 0, 0.50);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(255, 201, 60, 0.15), transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(107, 203, 119, 0.15), transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(255, 107, 157, 0.10), transparent 50%),
+      var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 24px 0;
+  }
+
+  h1, h2, h3, h4, h5 { font-family: 'Fredoka', sans-serif; font-weight: 700; }
+
+  /* Floating ambient fruits */
+  .ambient-fruits {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .ambient-fruit {
+    position: absolute;
+    font-size: 40px;
+    opacity: 0.15;
+    animation: floatFruit 20s ease-in-out infinite;
+  }
+  @keyframes floatFruit {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(15deg); }
+  }
+
+  /* Page header */
+  .page-header {
+    text-align: center;
+    padding: 32px 24px 48px;
+    position: relative;
+    z-index: 1;
+  }
+  .page-header h1 {
+    font-size: 56px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -2px;
+    margin-bottom: 12px;
+  }
+  .page-header p {
+    font-size: 18px;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  .page-header .badge {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 20px;
+    background: var(--surface);
+    border-radius: 999px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    color: var(--primary);
+    box-shadow: var(--shadow-soft);
+    font-size: 14px;
+  }
+
+  /* Phones container - the showcase grid */
+  .phones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+    padding: 24px;
+    max-width: 1600px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Phone frame */
+  .phone {
+    width: 320px;
+    height: 660px;
+    margin: 0 auto;
+    background: #1A1A2E;
+    border-radius: 44px;
+    padding: 12px;
+    box-shadow: var(--shadow-strong);
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .phone:hover { transform: translateY(-8px) rotate(-1deg); }
+
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 24px;
+    background: #1A1A2E;
+    border-radius: 12px;
+    z-index: 10;
+  }
+
+  .screen {
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    border-radius: 32px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .phone-label {
+    text-align: center;
+    margin-top: 16px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 16px;
+  }
+  .phone-label small {
+    display: block;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  /* Status bar */
+  .status-bar {
+    height: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Fredoka', sans-serif;
+    color: var(--text-primary);
+    flex-shrink: 0;
+  }
+  .status-bar .icons { display: flex; gap: 6px; align-items: center; }
+
+  /* ======= SCREEN 1: SPLASH ======= */
+  .splash {
+    background: linear-gradient(180deg, #BEE3F8 0%, #FFB3CC 50%, #FFE4CC 100%);
+    color: white;
+    text-align: center;
+    padding: 40px 24px;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .splash-fruits {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .splash-fruit {
+    position: absolute;
+    font-size: 42px;
+    animation: fall 4s ease-in infinite;
+    opacity: 0.7;
+  }
+  .splash-fruit:nth-child(1) { left: 10%; top: 5%; animation-delay: 0s; }
+  .splash-fruit:nth-child(2) { left: 80%; top: 10%; animation-delay: 1s; }
+  .splash-fruit:nth-child(3) { left: 20%; top: 70%; animation-delay: 2s; }
+  .splash-fruit:nth-child(4) { left: 75%; top: 60%; animation-delay: 0.5s; }
+  .splash-fruit:nth-child(5) { left: 50%; top: 40%; animation-delay: 1.5s; }
+  @keyframes fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.8; }
+    100% { transform: translateY(40px) rotate(360deg); opacity: 0; }
+  }
+
+  .splash-logo {
+    font-size: 110px;
+    margin-bottom: 16px;
+    animation: bounceLogo 2s ease-in-out infinite;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+  }
+  @keyframes bounceLogo {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-12px) scale(1.05); }
+  }
+  .splash h2 {
+    font-size: 48px;
+    color: white;
+    text-shadow: 0 4px 12px rgba(232, 75, 126, 0.4);
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+  .splash p {
+    font-size: 17px;
+    color: white;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .splash-dots {
+    margin-top: 40px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+  .splash-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: white;
+    animation: dotBounce 1.4s ease-in-out infinite;
+  }
+  .splash-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .splash-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes dotBounce {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(-8px); opacity: 1; }
+  }
+
+  /* ======= SCREEN 2: PROFILE SELECT ======= */
+  .profile-screen {
+    flex: 1;
+    padding: 16px 20px;
+    overflow-y: auto;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255, 201, 60, 0.20), transparent 50%),
+      radial-gradient(circle at 80% 90%, rgba(107, 203, 119, 0.20), transparent 50%),
+      var(--bg);
+  }
+  .profile-screen h3 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+  }
+  .profile-screen .subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .profile-card {
+    background: white;
+    border-radius: 28px;
+    padding: 20px 12px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    border: 3px solid transparent;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+  }
+  .profile-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-pink);
+  }
+  .profile-avatar {
+    font-size: 56px;
+    margin-bottom: 8px;
+    display: inline-block;
+    animation: wiggle 3s ease-in-out infinite;
+  }
+  .profile-card:nth-child(2) .profile-avatar { animation-delay: 0.5s; }
+  .profile-card:nth-child(3) .profile-avatar { animation-delay: 1s; }
+  .profile-card:nth-child(4) .profile-avatar { animation-delay: 1.5s; }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+  .profile-name {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .profile-stars {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 700;
+  }
+  .profile-stars .gold { color: var(--gold); }
+
+  .profile-add {
+    background: transparent;
+    border: 3px dashed var(--primary-light);
+    color: var(--primary);
+  }
+  .profile-add .profile-avatar {
+    font-size: 40px;
+    color: var(--primary);
+    animation: none;
+  }
+
+  /* ======= SCREEN 3: HOME / GAMES HUB ======= */
+  .home-screen {
+    flex: 1;
+    overflow-y: auto;
+    background: var(--bg);
+    padding-bottom: 20px;
+  }
+  .home-header {
+    padding: 12px 16px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .home-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--apple), var(--strawberry));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: var(--shadow-soft);
+    border: 3px solid white;
+  }
+  .home-greeting {
+    flex: 1;
+    margin: 0 12px;
+  }
+  .home-greeting .hi {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .home-greeting .name {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text-primary);
+  }
+  .stars-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: var(--shadow-gold);
+    animation: starsPulse 2s ease-in-out infinite;
+  }
+  @keyframes starsPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  /* Hero card */
+  .hero-card {
+    margin: 12px 16px 16px;
+    background: linear-gradient(135deg, #FF6B9D 0%, #FFC93C 100%);
+    border-radius: 28px;
+    padding: 18px 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-pink);
+  }
+  .hero-card::before {
+    content: '🎉';
+    position: absolute;
+    top: -10px;
+    right: 10px;
+    font-size: 50px;
+    opacity: 0.3;
+    transform: rotate(15deg);
+  }
+  .hero-card .mascot {
+    position: absolute;
+    bottom: -8px;
+    right: 12px;
+    font-size: 70px;
+    animation: mascotWave 3s ease-in-out infinite;
+  }
+  @keyframes mascotWave {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+  }
+  .hero-card h4 {
+    font-size: 22px;
+    margin-bottom: 4px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .hero-card p {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.95;
+    max-width: 60%;
+  }
+  .streak-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+
+  /* Section title */
+  .section-title {
+    padding: 0 16px;
+    margin-bottom: 12px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-light), transparent);
+    border-radius: 999px;
+  }
+
+  /* Games grid */
+  .games-grid {
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .game-card {
+    border-radius: 24px;
+    padding: 16px 14px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .game-card:hover {
+    transform: translateY(-4px) rotate(-1deg);
+  }
+  .game-card .icon {
+    font-size: 40px;
+    margin-bottom: 4px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    align-self: flex-start;
+  }
+  .game-card .title {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.2;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .game-card .stars {
+    margin-top: 6px;
+    font-size: 11px;
+    background: rgba(255,255,255,0.3);
+    padding: 3px 8px;
+    border-radius: 999px;
+    display: inline-block;
+    width: fit-content;
+    font-weight: 800;
+  }
+  .game-card.guess { background: linear-gradient(135deg, #FF6B9D, #E84B7E); box-shadow: 0 8px 24px rgba(255, 107, 157, 0.35); }
+  .game-card.color { background: linear-gradient(135deg, #FFC93C, #FFA500); box-shadow: 0 8px 24px rgba(255, 201, 60, 0.35); }
+  .game-card.sound { background: linear-gradient(135deg, #6BCB77, #4CAF50); box-shadow: 0 8px 24px rgba(107, 203, 119, 0.35); }
+  .game-card.puzzle { background: linear-gradient(135deg, #4D96FF, #1976D2); box-shadow: 0 8px 24px rgba(77, 150, 255, 0.35); }
+  .game-card.benefits { background: linear-gradient(135deg, #FF9F1C, #F57C00); box-shadow: 0 8px 24px rgba(255, 159, 28, 0.35); }
+  .game-card.catch { background: linear-gradient(135deg, #C780FA, #8338EC); box-shadow: 0 8px 24px rgba(199, 128, 250, 0.35); }
+  .game-card.memory { background: linear-gradient(135deg, #06D6A0, #00897B); box-shadow: 0 8px 24px rgba(6, 214, 160, 0.35); grid-column: span 2; flex-direction: row; align-items: center; min-height: 90px; }
+  .game-card.memory .icon { font-size: 50px; margin-right: 16px; margin-bottom: 0; }
+  .game-card.memory .info { flex: 1; }
+  .game-card.memory .title { font-size: 18px; }
+
+  /* Bottom nav */
+  .bottom-nav {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    background: white;
+    border-radius: 999px;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: var(--shadow-medium);
+  }
+  .nav-item {
+    flex: 1;
+    text-align: center;
+    padding: 6px 0;
+    font-size: 18px;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .nav-item.active {
+    color: var(--primary);
+    transform: scale(1.2);
+  }
+  .nav-item.center {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 4px;
+    flex: 0 0 auto;
+    box-shadow: var(--shadow-pink);
+    font-size: 20px;
+  }
+
+  /* ======= SCREEN 4: GUESS FRUIT GAME ======= */
+  .game-screen {
+    flex: 1;
+    background: linear-gradient(180deg, #FFE4F0 0%, #FFF9F5 100%);
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .game-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .back-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-soft);
+    font-size: 20px;
+    color: var(--text-primary);
+  }
+  .progress-bar {
+    flex: 1;
+    height: 14px;
+    background: white;
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 30%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 999px;
+    position: relative;
+  }
+  .progress-fill::after {
+    content: '⭐';
+    position: absolute;
+    right: -8px;
+    top: -6px;
+    font-size: 16px;
+  }
+
+  .question-card {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .question-card h3 {
+    font-size: 22px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .question-card .speaker {
+    display: inline-block;
+    background: white;
+    padding: 4px 14px;
+    border-radius: 999px;
+    box-shadow: var(--shadow-soft);
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 700;
+  }
+
+  .fruit-display {
+    background: linear-gradient(135deg, #FFFFFF, #FFF4E6);
+    border-radius: 36px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: var(--shadow-strong);
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .fruit-display::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -10%;
+    right: -10%;
+    height: 80%;
+    background: radial-gradient(circle, rgba(230, 57, 70, 0.2), transparent 70%);
+    z-index: 0;
+  }
+  .fruit-display .fruit-emoji {
+    font-size: 110px;
+    position: relative;
+    z-index: 1;
+    animation: bounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 12px 16px rgba(230, 57, 70, 0.3));
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-10px) rotate(3deg); }
+  }
+
+  .answer-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .answer-btn {
+    background: white;
+    border: 3px solid var(--border);
+    border-radius: 999px;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .answer-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+  }
+  .answer-btn.correct {
+    background: linear-gradient(135deg, #6BCB77, #4CAF50);
+    border-color: #4CAF50;
+    color: white;
+    box-shadow: 0 8px 20px rgba(107, 203, 119, 0.4);
+  }
+  .answer-btn .speaker-icon {
+    background: var(--surface-variant);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+  .answer-btn.correct .speaker-icon {
+    background: rgba(255,255,255,0.3);
+  }
+
+  /* ======= SCREEN 5: COLOR MATCH ======= */
+  .color-match {
+    flex: 1;
+    background: linear-gradient(180deg, #FFF9C4 0%, #FFF9F5 100%);
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .color-match h3 {
+    text-align: center;
+    font-size: 19px;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+  }
+  .match-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .match-fruits, .match-colors {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .match-fruit-item {
+    background: white;
+    border-radius: 20px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    cursor: grab;
+    transition: transform 0.3s;
+  }
+  .match-fruit-item:hover {
+    transform: scale(1.05) rotate(-3deg);
+  }
+  .match-fruit-item .emoji { font-size: 44px; display: block; }
+  .match-fruit-item .label {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--text-primary);
+    margin-top: 4px;
+  }
+  .match-fruit-item.matched {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+  .match-color-item {
+    border-radius: 20px;
+    padding: 18px 12px;
+    text-align: center;
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: var(--shadow-medium);
+    border: 3px dashed rgba(255,255,255,0.5);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  .match-color-item.yellow { background: linear-gradient(135deg, #FFC93C, #FFA500); }
+  .match-color-item.purple { background: linear-gradient(135deg, #8338EC, #5B21B6); }
+  .match-color-item.orange { background: linear-gradient(135deg, #FF9F1C, #F57C00); }
+  .match-color-item.red { background: linear-gradient(135deg, #E63946, #C62828); }
+
+  /* ======= SCREEN 6: PUZZLE ======= */
+  .puzzle-screen {
+    flex: 1;
+    background: linear-gradient(180deg, #E3F2FD 0%, #FFF9F5 100%);
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .puzzle-screen h3 {
+    text-align: center;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .difficulty-pills {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .diff-pill {
+    background: white;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-secondary);
+    box-shadow: var(--shadow-soft);
+  }
+  .diff-pill.active {
+    background: linear-gradient(135deg, #4D96FF, #1976D2);
+    color: white;
+  }
+  .puzzle-area {
+    background: rgba(255, 255, 255, 0.6);
+    border: 4px dashed var(--blueberry);
+    border-radius: 32px;
+    padding: 24px;
+    margin-bottom: 16px;
+    text-align: center;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .puzzle-target {
+    font-size: 80px;
+    opacity: 0.25;
+  }
+  .puzzle-area .label {
+    color: var(--text-tertiary);
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .puzzle-pieces {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .puzzle-piece {
+    background: white;
+    border-radius: 16px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    font-size: 28px;
+    cursor: grab;
+    border: 2px solid var(--border);
+    transform: rotate(var(--rot, 0deg));
+    transition: transform 0.3s;
+  }
+  .puzzle-piece:hover { transform: rotate(0deg) scale(1.1); }
+  .puzzle-piece:nth-child(1) { --rot: -8deg; }
+  .puzzle-piece:nth-child(2) { --rot: 5deg; }
+  .puzzle-piece:nth-child(3) { --rot: -3deg; }
+  .puzzle-piece:nth-child(4) { --rot: 7deg; }
+
+  /* ======= SCREEN 7: CATCH FRUIT ======= */
+  .catch-screen {
+    flex: 1;
+    background: linear-gradient(180deg, #87CEEB 0%, #B6E388 100%);
+    padding: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+  .catch-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-radius: 999px;
+    padding: 8px 16px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 12px;
+  }
+  .hud-score {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text-primary);
+  }
+  .hud-lives {
+    font-size: 16px;
+    letter-spacing: 4px;
+  }
+  .catch-command {
+    background: white;
+    border-radius: 999px;
+    padding: 10px 18px;
+    text-align: center;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--primary);
+    box-shadow: var(--shadow-medium);
+    margin-bottom: 16px;
+    animation: pulseCommand 1.5s ease-in-out infinite;
+  }
+  @keyframes pulseCommand {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+  .catch-area {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+  }
+  .falling {
+    position: absolute;
+    font-size: 40px;
+    animation: fallSlow 3s linear infinite;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  }
+  .falling:nth-child(1) { left: 15%; top: -10%; animation-delay: 0s; }
+  .falling:nth-child(2) { left: 50%; top: -20%; animation-delay: 1s; }
+  .falling:nth-child(3) { left: 75%; top: -30%; animation-delay: 1.8s; }
+  @keyframes fallSlow {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(280px) rotate(360deg); }
+  }
+  .basket {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 56px;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.3));
+    animation: basketBob 2s ease-in-out infinite;
+  }
+  @keyframes basketBob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-4px); }
+  }
+
+  /* ======= SCREEN 8: MEMORY GAME ======= */
+  .memory-screen {
+    flex: 1;
+    background: linear-gradient(180deg, #B2DFDB 0%, #FFF9F5 100%);
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .memory-screen h3 {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .memory-stats {
+    text-align: center;
+    margin-bottom: 16px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .memory-card {
+    aspect-ratio: 3/4;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    transition: all 0.4s;
+  }
+  .memory-card.back {
+    background: linear-gradient(135deg, var(--accent), #4CAF50);
+    color: white;
+    font-size: 20px;
+  }
+  .memory-card.front {
+    background: white;
+    border: 3px solid var(--secondary);
+  }
+  .memory-card.matched {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+  .memory-card:hover {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+
+  /* ======= SCREEN 9: WINNER REVEAL ======= */
+  .winner-screen {
+    flex: 1;
+    background: linear-gradient(135deg, #FF6B9D 0%, #FFC93C 50%, #6BCB77 100%);
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .confetti {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    animation: confettiFall 4s linear infinite;
+  }
+  .confetti:nth-child(1) { left: 10%; background: #FF6B9D; animation-delay: 0s; }
+  .confetti:nth-child(2) { left: 30%; background: #FFC93C; animation-delay: 0.5s; }
+  .confetti:nth-child(3) { left: 50%; background: #6BCB77; animation-delay: 1s; }
+  .confetti:nth-child(4) { left: 70%; background: #4D96FF; animation-delay: 1.5s; }
+  .confetti:nth-child(5) { left: 90%; background: #C780FA; animation-delay: 2s; }
+  .confetti:nth-child(6) { left: 20%; background: #FF9F1C; animation-delay: 2.5s; }
+  @keyframes confettiFall {
+    0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(700px) rotate(720deg); opacity: 0; }
+  }
+  .winner-screen .label {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .winner-screen h2 {
+    font-size: 56px;
+    margin-bottom: 8px;
+    text-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    animation: winnerPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes winnerPop {
+    0% { transform: scale(0.3); opacity: 0; }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .winner-fruit {
+    font-size: 130px;
+    margin: 16px 0;
+    filter: drop-shadow(0 12px 20px rgba(0,0,0,0.3));
+    animation: fruitSpin 2s ease-in-out infinite;
+  }
+  @keyframes fruitSpin {
+    0%, 100% { transform: rotate(0) scale(1); }
+    50% { transform: rotate(15deg) scale(1.1); }
+  }
+  .winner-stars {
+    display: flex;
+    gap: 8px;
+    margin: 16px 0 24px;
+  }
+  .winner-stars span {
+    font-size: 50px;
+    animation: starPop 0.5s ease-out backwards;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+  }
+  .winner-stars span:nth-child(1) { animation-delay: 0.3s; }
+  .winner-stars span:nth-child(2) { animation-delay: 0.5s; }
+  .winner-stars span:nth-child(3) { animation-delay: 0.7s; }
+  @keyframes starPop {
+    0% { transform: scale(0) rotate(0deg); opacity: 0; }
+    60% { transform: scale(1.4) rotate(360deg); }
+    100% { transform: scale(1) rotate(360deg); opacity: 1; }
+  }
+  .winner-actions {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+  }
+  .winner-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 999px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.15);
+  }
+  .winner-btn.primary {
+    background: white;
+    color: var(--primary);
+  }
+  .winner-btn.secondary {
+    background: rgba(255,255,255,0.25);
+    color: white;
+    border: 2px solid white;
+  }
+
+  /* SECTION DIVIDER */
+  .section-divider {
+    text-align: center;
+    margin: 64px auto 24px;
+    max-width: 600px;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .section-divider h2 {
+    font-size: 32px;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+  .section-divider p {
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  .section-divider .accent {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 32px;
+  }
+
+  /* Features grid */
+  .features {
+    max-width: 1400px;
+    margin: 64px auto 32px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .feature-card {
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+    border-top: 5px solid var(--primary);
+    transition: transform 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); }
+  .feature-card:nth-child(2) { border-color: var(--secondary); }
+  .feature-card:nth-child(3) { border-color: var(--accent); }
+  .feature-card:nth-child(4) { border-color: var(--blueberry); }
+  .feature-card:nth-child(5) { border-color: var(--orange); }
+  .feature-card:nth-child(6) { border-color: var(--grape); }
+  .feature-card .icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+  }
+  .feature-card h4 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 18px;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+  }
+  .feature-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  /* Color palette display */
+  .palette-section {
+    max-width: 1400px;
+    margin: 32px auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .swatch {
+    aspect-ratio: 1;
+    border-radius: 20px;
+    padding: 12px;
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-soft);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  .swatch .name { font-size: 14px; }
+  .swatch .hex { font-size: 11px; opacity: 0.9; font-family: 'Nunito', sans-serif; }
+
+  /* Footer */
+  .footer-note {
+    text-align: center;
+    padding: 48px 24px 24px;
+    color: var(--text-tertiary);
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-note strong {
+    color: var(--primary);
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating ambient fruits background -->
+<div class="ambient-fruits">
+  <div class="ambient-fruit" style="top: 8%; left: 5%; animation-delay: 0s;">🍎</div>
+  <div class="ambient-fruit" style="top: 15%; left: 92%; animation-delay: 2s;">🍌</div>
+  <div class="ambient-fruit" style="top: 35%; left: 3%; animation-delay: 4s;">🍇</div>
+  <div class="ambient-fruit" style="top: 50%; left: 95%; animation-delay: 6s;">🍊</div>
+  <div class="ambient-fruit" style="top: 70%; left: 4%; animation-delay: 3s;">🍓</div>
+  <div class="ambient-fruit" style="top: 85%; left: 90%; animation-delay: 5s;">🥝</div>
+  <div class="ambient-fruit" style="top: 25%; left: 50%; animation-delay: 7s; font-size: 30px;">🍉</div>
+  <div class="ambient-fruit" style="top: 65%; left: 45%; animation-delay: 1s; font-size: 30px;">🥭</div>
+</div>
+
+<header class="page-header">
+  <h1>BuahCeria 🍎🍌🍇</h1>
+  <p>Game Edukasi Buah untuk Anak — UI Preview</p>
+  <div class="badge">✨ 7 Mode Game · 30+ Buah · Aman untuk Anak</div>
+</header>
+
+<!-- ====== ROW 1: ONBOARDING FLOW ====== -->
+<section class="section-divider">
+  <h2>🚀 Onboarding Flow</h2>
+  <p>Splash → Pilih Profil → Beranda Petualangan</p>
+</section>
+
+<div class="phones-grid">
+
+  <!-- PHONE 1: SPLASH -->
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div class="splash">
+          <div class="splash-fruits">
+            <div class="splash-fruit">🍎</div>
+            <div class="splash-fruit">🍌</div>
+            <div class="splash-fruit">🍇</div>
+            <div class="splash-fruit">🍓</div>
+            <div class="splash-fruit">🥝</div>
+          </div>
+          <div class="splash-logo">🍎</div>
+          <h2>BuahCeria</h2>
+          <p>Belajar Buah Sambil Bermain</p>
+          <div class="splash-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Splash Screen<small>Logo bouncing + buah berjatuhan</small></div>
+  </div>
+
+  <!-- PHONE 2: PROFILE SELECT -->
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="icons"><span>📶</span><span>🔋</span></div>
+        </div>
+        <div class="profile-screen">
+          <h3>Siapa yang mau main? 🎮</h3>
+          <p class="subtitle">Pilih profilmu di bawah</p>
+          <div class="profile-grid">
+            <div class="profile-card">
+              <span class="profile-avatar">🍎</span>
+              <div class="profile-name">Aisha</div>
+              <div class="profile-stars"><span class="gold">⭐</span> 124</div>
+            </div>
+            <div class="profile-card">
+              <span class="profile-avatar">🍌</span>
+              <div class="profile-name">Rafi</div>
+              <div class="profile-stars"><span class="gold">⭐</span> 89</div>
+            </div>
+            <div class="profile-card">
+              <span class="profile-avatar">🍇</span>
+              <div class="profile-name">Mira</div>
+              <div class="profile-stars"><span class="gold">⭐</span> 56</div>
+            </div>
+            <div class="profile-card profile-add">
+              <span class="profile-avatar">➕</span>
+              <div class="profile-name">Tambah</div>
+              <div class="profile-stars" style="opacity: 0.5;">Profil baru</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Pilih Profil<small>Multi-profile keluarga (max 4)</small></div>
+  </div>
+
+  <!-- PHONE 3: HOME / GAMES HUB -->
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="icons"><span>📶</span><span>🔋</span></div>
+        </div>
+        <div class="home-screen">
+          <div class="home-header">
+            <div class="home-avatar">🍎</div>
+            <div class="home-greeting">
+              <div class="hi">Halo</div>
+              <div class="name">Aisha! 👋</div>
+            </div>
+            <div class="stars-badge">⭐ 124</div>
+          </div>
+
+          <div class="hero-card">
+            <h4>Yuk pilih game!</h4>
+            <p>Mainkan & dapatkan bintang</p>
+            <div class="streak-pill">🔥 3 hari berturut-turut</div>
+            <div class="mascot">🍎</div>
+          </div>
+
+          <div class="section-title">🎮 Pilih Game Seru</div>
+
+          <div class="games-grid">
+            <div class="game-card guess">
+              <div class="icon">🔍</div>
+              <div class="title">Tebak Buah</div>
+              <div class="stars">⭐ 12/30</div>
+            </div>
+            <div class="game-card color">
+              <div class="icon">🎨</div>
+              <div class="title">Cocok Warna</div>
+              <div class="stars">⭐ 8/20</div>
+            </div>
+            <div class="game-card sound">
+              <div class="icon">🔊</div>
+              <div class="title">Suara Buah</div>
+              <div class="stars">⭐ 5/15</div>
+            </div>
+            <div class="game-card puzzle">
+              <div class="icon">🧩</div>
+              <div class="title">Puzzle Buah</div>
+              <div class="stars">⭐ 4/12</div>
+            </div>
+            <div class="game-card benefits">
+              <div class="icon">💪</div>
+              <div class="title">Manfaat Buah</div>
+              <div class="stars">⭐ 2/10</div>
+            </div>
+            <div class="game-card catch">
+              <div class="icon">🧺</div>
+              <div class="title">Tangkap Buah</div>
+              <div class="stars">⭐ 7/25</div>
+            </div>
+            <div class="game-card memory">
+              <div class="icon">🃏</div>
+              <div class="info">
+                <div class="title">Memory Card Buah</div>
+                <div class="stars">⭐ 3/15</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="height: 80px;"></div>
+        </div>
+
+        <div class="bottom-nav">
+          <div class="nav-item active">🏠</div>
+          <div class="nav-item">🎯</div>
+          <div class="nav-item center">🎮</div>
+          <div class="nav-item">🏆</div>
+          <div class="nav-item">⚙️</div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Beranda — Hub Game<small>7 game mode + mascot Apo si Apel</small></div>
+  </div>
+
+</div>
+
+<!-- ====== ROW 2: GAME MODES ====== -->
+<section class="section-divider">
+  <h2>🎮 7 Mode Game</h2>
+  <p>Tampilan saat anak bermain — colorful, interaktif, dan ramah anak</p>
+</section>
+
+<div class="phones-grid">
+
+  <!-- PHONE 4: GUESS FRUIT GAME -->
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="icons"><span>📶</span><span>🔋</span></div>
+        </div>
+        <div class="game-screen">
+          <div class="game-top">
+            <div class="back-btn">‹</div>
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+            <div class="back-btn">🔊</div>
+          </div>
+
+          <div class="question-card">
+            <h3>Ini buah apa? 🤔</h3>
+            <span class="speaker">🔊 Tap untuk dengar</span>
+          </div>
+
+          <div class="fruit-display">
+            <div class="fruit-emoji">🍎</div>
+          </div>
+
+          <div class="answer-buttons">
+            <div class="answer-btn correct">
+              <span>Apel</span>
+              <div class="speaker-icon">🔊</div>
+            </div>
+            <div class="answer-btn">
+              <span>Pisang</span>
+              <div class="speaker-icon">🔊</div>
+            </div>
+            <div class="answer-btn">
+              <span>Jeruk</span>
+              <div class="speaker-icon">🔊</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">1. Tebak Nama Buah<small>Belajar nama, bentuk & ejaan</small></div>
+  </div>
+
+  <!-- PHONE 5: COLOR MATCH -->
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="icons"><span>📶</span><span>🔋</span></div>
+        </div>
+        <div class="color-match">
+          <div class="game-top">
+            <div class="back-btn">‹</div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 50%; background: linear-gradient(90deg, var(--secondary), var(--orange));"></div>
+            </div>
+            <div class="back-btn">🔊</div>
+          </div>
+          <h3>Cocokkan dengan warna! 🎨</h3>
+          <div class="match-board">
+            <div class="match-fruits">
+              <div class="match-fruit-item">
+                <span class="emoji">🍌</span>
+                <div class="label">Pisang</div>
+              </div>
+              <div class="match-fruit-item">
+                <span class="emoji">🍇</span>
+                <div class="label">Anggur</div>
+              </div>
+              <div class="match-fruit-item">
+                <span class="emoji">🍊</span>
+                <div class="label">Jeruk</div>
+              </div>
+              <div class="match-fruit-item matched">
+                <span class="emoji">🍎</span>
+                <div class="label">Apel</div>
+              </div>
+            </div>
+            <div class="match-colors">
+              <div class="match-color-item yellow">Kuning</div>
+              <div class="match-color-item purple">Ungu</div>
+              <div class="match-color-item orange">Oranye</div>
+              <div class="match-color-item red">Merah ✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">2. Cocokkan Warna<small>Drag & drop · Belajar warna</small></div>
+  </div>
+
+  <!-- PHONE 6: PUZZLE -->
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="icons"><span>📶</span><span>🔋</span></div>
+        </div>
+        <div class="puzzle-screen">
+          <div class="game-top">
+            <div class="back-btn">‹</div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 50%; background: linear-gradient(90deg, var(--blueberry), #1976D2);"></div>
+            </div>
+            <div class="back-btn">⏱️</div>
+          </div>
+          <h3>🧩 Puzzle Semangka</h3>
+          <div class="difficulty-pills">
+            <div class="diff-pill">2 pcs</div>
+            <div class="diff-pill active">4 pcs</div>
+            <div class="diff-pill">6 pcs</div>
+          </div>
+          <div class="puzzle-area">
+            <div class="puzzle-target">🍉</div>
+            <div class="label">⬇️ Drag potongan ke sini</div>
+          </div>
+          <div class="puzzle-pieces">
+            <div class="puzzle-piece">🟢</div>
+            <div class="puzzle-piece">🟥</div>
+            <div class="puzzle-piece">🟤</div>
+            <div class="puzzle-piece">⚫</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">4. Puzzle Potongan<small>Motorik halus & visual</small></div>
+  </div>
+
+</div>
+
+<div class="phones-grid" style="margin-top: 24px;">
+
+  <!-- PHONE 7: CATCH FRUIT GAME -->
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div class="status-bar" style="color: white;">
+          <span>9:41</span>
+          <div class="icons"><span>📶</span><span>🔋</span></div>
+        </div>
+        <div class="catch-screen">
+          <div class="catch-hud">
+            <div class="hud-score">⭐ 24</div>
+            <div class="hud-lives">❤️❤️❤️</div>
+            <div class="back-btn">⏸️</div>
+          </div>
+          <div class="catch-command">Tangkap PISANG! 🍌</div>
+          <div class="catch-area">
+            <div class="falling">🍎</div>
+            <div class="falling">🍌</div>
+            <div class="falling">🍊</div>
+            <div class="basket">🧺</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">6. Tangkap Buah Jatuh<small>Refleks · mendengar · arcade</small></div>
+  </div>
+
+  <!-- PHONE 8: MEMORY CARD -->
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="icons"><span>📶</span><span>🔋</span></div>
+        </div>
+        <div class="memory-screen">
+          <div class="game-top">
+            <div class="back-btn">‹</div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 70%; background: linear-gradient(90deg, var(--accent), #00897B);"></div>
+            </div>
+            <div class="back-btn">⏱️</div>
+          </div>
+          <h3>🃏 Memory Card</h3>
+          <div class="memory-stats">Coba: 8 langkah · Cocok: 3/6</div>
+          <div class="memory-grid">
+            <div class="memory-card matched">🍎</div>
+            <div class="memory-card back">🍃</div>
+            <div class="memory-card front">🍌</div>
+            <div class="memory-card matched">🍎</div>
+            <div class="memory-card back">🍃</div>
+            <div class="memory-card front">🍇</div>
+            <div class="memory-card matched">🍓</div>
+            <div class="memory-card back">🍃</div>
+            <div class="memory-card back">🍃</div>
+            <div class="memory-card matched">🍓</div>
+            <div class="memory-card front">🍌</div>
+            <div class="memory-card back">🍃</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">7. Memory Card<small>Daya ingat & konsentrasi</small></div>
+  </div>
+
+  <!-- PHONE 9: WINNER REVEAL -->
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div class="winner-screen">
+          <div class="confetti" style="top: 0;"></div>
+          <div class="confetti" style="top: 0;"></div>
+          <div class="confetti" style="top: 0;"></div>
+          <div class="confetti" style="top: 0;"></div>
+          <div class="confetti" style="top: 0;"></div>
+          <div class="confetti" style="top: 0;"></div>
+
+          <div class="label">🎉 Hebat! 🎉</div>
+          <h2>Yay!</h2>
+          <div class="winner-fruit">🍎</div>
+          <p style="font-size: 18px; font-weight: 800; margin-bottom: 8px;">Ini Apel!</p>
+          <div class="winner-stars">
+            <span>⭐</span><span>⭐</span><span>⭐</span>
+          </div>
+          <p style="font-size: 14px; opacity: 0.9; margin-bottom: 24px;">Skor: 9/10</p>
+          <div class="winner-actions">
+            <button class="winner-btn primary">Main Lagi</button>
+            <button class="winner-btn secondary">Pulang</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label">Winner Reveal 🎊<small>Konfeti, bintang, & sound fanfare</small></div>
+  </div>
+
+</div>
+
+<!-- ====== FEATURES ====== -->
+<section class="section-divider">
+  <h2>✨ Fitur Utama</h2>
+  <p>Apa yang bikin BuahCeria spesial untuk anak Indonesia</p>
+</section>
+
+<div class="features">
+  <div class="feature-card">
+    <div class="icon">🛡️</div>
+    <h4>Aman untuk Anak</h4>
+    <p>COPPA + GDPR-Kids compliant. Parental gate untuk settings, IAP, dan link keluar. Tidak ada tracking perilaku anak.</p>
+  </div>
+  <div class="feature-card">
+    <div class="icon">📚</div>
+    <h4>Edukatif</h4>
+    <p>30+ buah dengan nama, warna, manfaat nutrisi. Cocok untuk anak TK/PAUD usia 2-7 tahun.</p>
+  </div>
+  <div class="feature-card">
+    <div class="icon">🎨</div>
+    <h4>Tampilan Colorful</h4>
+    <p>Ilustrasi vibrant, animasi 60fps smooth, mascot Apo si Apel yang lucu. Bikin anak betah main.</p>
+  </div>
+  <div class="feature-card">
+    <div class="icon">🔊</div>
+    <h4>Audio Bahasa Indonesia</h4>
+    <p>Narasi profesional Bahasa Indonesia dengan suara ramah anak. Mode TTS opsional + suara orang tua sendiri (Premium).</p>
+  </div>
+  <div class="feature-card">
+    <div class="icon">📴</div>
+    <h4>100% Offline</h4>
+    <p>Main tanpa internet. Semua game, suara, dan progress tersimpan lokal. Hemat kuota.</p>
+  </div>
+  <div class="feature-card">
+    <div class="icon">👨‍👩‍👧‍👦</div>
+    <h4>Multi-Profile Keluarga</h4>
+    <p>Hingga 4 profil anak (6 di Premium). Progress, bintang, dan achievement tersimpan terpisah per anak.</p>
+  </div>
+</div>
+
+<!-- ====== COLOR PALETTE ====== -->
+<section class="section-divider">
+  <h2>🎨 Color Palette</h2>
+  <p>Warna-warna cerah terinspirasi buah-buahan asli</p>
+</section>
+
+<div class="palette-section">
+  <div class="palette-grid">
+    <div class="swatch" style="background: linear-gradient(135deg, #FF6B9D, #E84B7E);">
+      <div class="name">Strawberry</div>
+      <div class="hex">#FF6B9D</div>
+    </div>
+    <div class="swatch" style="background: linear-gradient(135deg, #FFC93C, #FFA500);">
+      <div class="name">Banana</div>
+      <div class="hex">#FFC93C</div>
+    </div>
+    <div class="swatch" style="background: linear-gradient(135deg, #6BCB77, #4CAF50);">
+      <div class="name">Apple Green</div>
+      <div class="hex">#6BCB77</div>
+    </div>
+    <div class="swatch" style="background: linear-gradient(135deg, #4D96FF, #1976D2);">
+      <div class="name">Blueberry</div>
+      <div class="hex">#4D96FF</div>
+    </div>
+    <div class="swatch" style="background: linear-gradient(135deg, #FF9F1C, #F57C00);">
+      <div class="name">Mango</div>
+      <div class="hex">#FF9F1C</div>
+    </div>
+    <div class="swatch" style="background: linear-gradient(135deg, #C780FA, #8338EC);">
+      <div class="name">Grape</div>
+      <div class="hex">#8338EC</div>
+    </div>
+    <div class="swatch" style="background: linear-gradient(135deg, #06D6A0, #00897B);">
+      <div class="name">Mint Watermelon</div>
+      <div class="hex">#06D6A0</div>
+    </div>
+    <div class="swatch" style="background: linear-gradient(135deg, #E63946, #C62828);">
+      <div class="name">Apple Red</div>
+      <div class="hex">#E63946</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-note">
+  <p>📱 Preview UI untuk <strong>BuahCeria - Game Edukasi Buah Anak</strong></p>
+  <p style="margin-top: 8px;">Dibuat dengan ❤️ untuk anak Indonesia · Flutter Android · Play Store Ready</p>
+</div>
+
+</body>
+</html>
