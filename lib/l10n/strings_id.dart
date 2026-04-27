@@ -1,0 +1,163 @@
+/// Indonesian strings (default language).
+const Map<String, String> stringsId = <String, String>{
+  // App
+  'app.name': 'BuahCeria',
+  'app.tagline': 'Belajar Buah Sambil Bermain',
+
+  // Onboarding
+  'onb.title.1': 'Halo! Aku Apo!',
+  'onb.subtitle.1': 'Aku akan menemanimu bermain.',
+  'onb.title.2': 'Yuk Belajar Buah!',
+  'onb.subtitle.2': '7 mode game seru menanti.',
+  'onb.title.3': 'Siap Bermain?',
+  'onb.subtitle.3': 'Mulai petualangan!',
+  'onb.next': 'Lanjut',
+  'onb.skip': 'Lewati',
+  'onb.start': 'Mulai Petualangan!',
+
+  // Profile
+  'profile.who': 'Siapa yang mau main?',
+  'profile.add': 'Tambah Profil',
+  'profile.create': 'Buat Profil Baru',
+  'profile.name': 'Nama Adik/Kakak',
+  'profile.age': 'Umur',
+  'profile.avatar': 'Pilih Avatar',
+  'profile.save': 'Selesai!',
+  'profile.delete': 'Hapus',
+  'profile.edit': 'Ubah',
+
+  // Home
+  'home.greeting': 'Halo',
+  'home.choose_game': 'Pilih Game Seru!',
+  'home.streak': 'Main {n} hari berturut-turut!',
+  'home.stars': '{n} bintang',
+  'home.see_all': 'Lihat Semua',
+  'home.achievements': 'Pencapaian',
+
+  // Games
+  'game.guess.title': 'Tebak Buah',
+  'game.guess.q': 'Ini buah apa?',
+  'game.color.title': 'Cocok Warna',
+  'game.color.intro': 'Cocokkan buah dengan warnanya!',
+  'game.sounds.title': 'Suara Buah',
+  'game.sounds.intro': 'Sentuh buahnya!',
+  'game.sounds.auto': 'Auto Cerita',
+  'game.puzzle.title': 'Puzzle Buah',
+  'game.puzzle.intro': 'Susun buahnya!',
+  'game.benefits.title': 'Manfaat Buah',
+  'game.benefits.intro': 'Pasangkan buah dengan manfaatnya!',
+  'game.catch.title': 'Tangkap Buah',
+  'game.catch.command': 'Tangkap {fruit}!',
+  'game.memory.title': 'Memory Card',
+
+  // Common UI
+  'common.back': 'Kembali',
+  'common.next': 'Lanjut',
+  'common.retry': 'Main Lagi',
+  'common.home': 'Pulang',
+  'common.continue': 'Lanjut',
+  'common.cancel': 'Batal',
+  'common.ok': 'OK',
+  'common.close': 'Tutup',
+  'common.yes': 'Ya',
+  'common.no': 'Tidak',
+  'common.score': 'Skor',
+  'common.lives': 'Nyawa',
+  'common.pause': 'Jeda',
+  'common.resume': 'Lanjutkan',
+  'common.coming_soon': 'Segera hadir',
+
+  // Feedback
+  'fb.correct': 'Hebat!',
+  'fb.wrong': 'Coba lagi ya!',
+  'fb.perfect': 'Sempurna!',
+  'fb.good': 'Bagus!',
+  'fb.complete': 'Selesai!',
+
+  // Difficulty
+  'diff.easy': 'Mudah',
+  'diff.medium': 'Sedang',
+  'diff.hard': 'Sulit',
+
+  // Settings
+  'settings.title': 'Pengaturan',
+  'settings.gate.title': 'Hanya untuk Orang Tua',
+  'settings.gate.q': 'Berapa {a} + {b}?',
+  'settings.gate.wrong': 'Coba lagi',
+  'settings.section.profile': 'Profil',
+  'settings.section.sound': 'Suara & Musik',
+  'settings.section.display': 'Tampilan',
+  'settings.section.game': 'Permainan',
+  'settings.section.screen_time': 'Waktu Bermain',
+  'settings.section.privacy': 'Privasi & Iklan',
+  'settings.section.about': 'Tentang',
+  'settings.music': 'Musik',
+  'settings.sfx': 'Efek Suara',
+  'settings.narration': 'Suara Narator',
+  'settings.haptics': 'Vibrasi',
+  'settings.animations': 'Animasi Penuh',
+  'settings.theme': 'Tema',
+  'settings.theme.light': 'Terang',
+  'settings.theme.dark': 'Gelap',
+  'settings.theme.system': 'Otomatis',
+  'settings.locale': 'Bahasa',
+  'settings.locale.id': 'Bahasa Indonesia',
+  'settings.locale.en': 'English',
+  'settings.timer': 'Timer Game',
+  'settings.difficulty': 'Tingkat Kesulitan Default',
+  'settings.privacy_policy': 'Kebijakan Privasi',
+  'settings.terms': 'Syarat & Ketentuan',
+  'settings.consent': 'Kelola Persetujuan Iklan',
+  'settings.delete_data': 'Hapus Data Anak',
+  'settings.version': 'Versi',
+  'settings.rate': 'Beri Rating',
+  'settings.share': 'Bagikan Aplikasi',
+  'settings.contact': 'Hubungi Pengembang',
+  'settings.licenses': 'Lisensi',
+  'settings.screen_time_15': '15 menit',
+  'settings.screen_time_30': '30 menit',
+  'settings.screen_time_45': '45 menit',
+  'settings.screen_time_60': '60 menit',
+  'settings.screen_time_unlimited': 'Tanpa Batas',
+
+  // Screen time reminder
+  'screen_time.title': 'Waktunya Istirahat!',
+  'screen_time.message':
+      'Wah, sudah waktunya istirahat. Yuk main bareng Mama Papa!',
+  'screen_time.continue': 'Lanjut Main',
+  'screen_time.stop': 'Berhenti',
+
+  // Premium
+  'premium.title': 'BuahCeria Plus',
+  'premium.subtitle': 'Belajar tanpa gangguan iklan!',
+  'premium.feature.no_ads': 'Tanpa iklan sama sekali',
+  'premium.feature.fruits': '50+ buah eksklusif',
+  'premium.feature.gardens': 'Game baru: Kebun Buah',
+  'premium.feature.voices': '5 suara narator berbeda',
+  'premium.feature.reports': 'Laporan progress mingguan',
+  'premium.feature.themes': 'Tema premium',
+  'premium.feature.profiles': 'Hingga 6 profil anak',
+  'premium.feature.cert': 'Sertifikat printable',
+  'premium.cta': 'Mulai Coba Gratis 7 Hari',
+  'premium.monthly': 'Bulanan',
+  'premium.yearly': 'Tahunan',
+  'premium.lifetime': 'Keluarga Lifetime',
+  'premium.popular': 'PALING POPULER',
+  'premium.restore': 'Pulihkan Pembelian',
+
+  // Achievements
+  'achv.title': 'Koleksi Bintangmu!',
+  'achv.total_stars': 'Total Bintang',
+  'achv.games_played': 'Total Game',
+  'achv.streak': 'Streak',
+
+  // Parents corner
+  'parents.title': 'Pojok Orang Tua',
+  'parents.progress': 'Progress Anak',
+  'parents.tips': 'Tips Edukasi',
+  'parents.recipes': 'Resep Sehat',
+  'parents.activities': 'Aktivitas Bareng',
+
+  // About
+  'about.made_with_love': 'Dibuat dengan ❤️ untuk anak Indonesia',
+};

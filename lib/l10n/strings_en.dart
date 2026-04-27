@@ -1,0 +1,163 @@
+/// English strings.
+const Map<String, String> stringsEn = <String, String>{
+  // App
+  'app.name': 'BuahCeria',
+  'app.tagline': 'Learn Fruits While Playing',
+
+  // Onboarding
+  'onb.title.1': 'Hi! I am Apo!',
+  'onb.subtitle.1': "I'll keep you company.",
+  'onb.title.2': "Let's Learn Fruits!",
+  'onb.subtitle.2': '7 fun game modes await.',
+  'onb.title.3': 'Ready to Play?',
+  'onb.subtitle.3': 'Begin the adventure!',
+  'onb.next': 'Next',
+  'onb.skip': 'Skip',
+  'onb.start': 'Start Adventure!',
+
+  // Profile
+  'profile.who': 'Who wants to play?',
+  'profile.add': 'Add Profile',
+  'profile.create': 'Create New Profile',
+  'profile.name': 'Name',
+  'profile.age': 'Age',
+  'profile.avatar': 'Pick an avatar',
+  'profile.save': 'Done!',
+  'profile.delete': 'Delete',
+  'profile.edit': 'Edit',
+
+  // Home
+  'home.greeting': 'Hi',
+  'home.choose_game': 'Pick a Game!',
+  'home.streak': '{n} day streak!',
+  'home.stars': '{n} stars',
+  'home.see_all': 'See All',
+  'home.achievements': 'Achievements',
+
+  // Games
+  'game.guess.title': 'Guess the Fruit',
+  'game.guess.q': 'What fruit is this?',
+  'game.color.title': 'Color Match',
+  'game.color.intro': 'Match each fruit to its color!',
+  'game.sounds.title': 'Fruit Sounds',
+  'game.sounds.intro': 'Tap the fruit!',
+  'game.sounds.auto': 'Auto Story',
+  'game.puzzle.title': 'Fruit Puzzle',
+  'game.puzzle.intro': 'Build the fruit!',
+  'game.benefits.title': 'Fruit Benefits',
+  'game.benefits.intro': 'Match each fruit to a benefit!',
+  'game.catch.title': 'Catch the Fruit',
+  'game.catch.command': 'Catch the {fruit}!',
+  'game.memory.title': 'Memory Cards',
+
+  // Common UI
+  'common.back': 'Back',
+  'common.next': 'Next',
+  'common.retry': 'Play Again',
+  'common.home': 'Home',
+  'common.continue': 'Continue',
+  'common.cancel': 'Cancel',
+  'common.ok': 'OK',
+  'common.close': 'Close',
+  'common.yes': 'Yes',
+  'common.no': 'No',
+  'common.score': 'Score',
+  'common.lives': 'Lives',
+  'common.pause': 'Pause',
+  'common.resume': 'Resume',
+  'common.coming_soon': 'Coming soon',
+
+  // Feedback
+  'fb.correct': 'Awesome!',
+  'fb.wrong': 'Try again!',
+  'fb.perfect': 'Perfect!',
+  'fb.good': 'Great!',
+  'fb.complete': 'Complete!',
+
+  // Difficulty
+  'diff.easy': 'Easy',
+  'diff.medium': 'Medium',
+  'diff.hard': 'Hard',
+
+  // Settings
+  'settings.title': 'Settings',
+  'settings.gate.title': 'Parents Only',
+  'settings.gate.q': 'What is {a} + {b}?',
+  'settings.gate.wrong': 'Try again',
+  'settings.section.profile': 'Profile',
+  'settings.section.sound': 'Sound & Music',
+  'settings.section.display': 'Display',
+  'settings.section.game': 'Game',
+  'settings.section.screen_time': 'Screen Time',
+  'settings.section.privacy': 'Privacy & Ads',
+  'settings.section.about': 'About',
+  'settings.music': 'Music',
+  'settings.sfx': 'Sound Effects',
+  'settings.narration': 'Narration Voice',
+  'settings.haptics': 'Vibration',
+  'settings.animations': 'Full Animations',
+  'settings.theme': 'Theme',
+  'settings.theme.light': 'Light',
+  'settings.theme.dark': 'Dark',
+  'settings.theme.system': 'System',
+  'settings.locale': 'Language',
+  'settings.locale.id': 'Bahasa Indonesia',
+  'settings.locale.en': 'English',
+  'settings.timer': 'Game Timer',
+  'settings.difficulty': 'Default Difficulty',
+  'settings.privacy_policy': 'Privacy Policy',
+  'settings.terms': 'Terms of Service',
+  'settings.consent': 'Manage Ad Consent',
+  'settings.delete_data': "Delete Child's Data",
+  'settings.version': 'Version',
+  'settings.rate': 'Rate Us',
+  'settings.share': 'Share App',
+  'settings.contact': 'Contact Developer',
+  'settings.licenses': 'Licenses',
+  'settings.screen_time_15': '15 minutes',
+  'settings.screen_time_30': '30 minutes',
+  'settings.screen_time_45': '45 minutes',
+  'settings.screen_time_60': '60 minutes',
+  'settings.screen_time_unlimited': 'Unlimited',
+
+  // Screen time reminder
+  'screen_time.title': 'Time for a Break!',
+  'screen_time.message':
+      'Time to take a break. How about playing with mom and dad?',
+  'screen_time.continue': 'Keep Playing',
+  'screen_time.stop': 'Stop',
+
+  // Premium
+  'premium.title': 'BuahCeria Plus',
+  'premium.subtitle': 'Learn without ads!',
+  'premium.feature.no_ads': 'No ads at all',
+  'premium.feature.fruits': '50+ exclusive fruits',
+  'premium.feature.gardens': 'New game: Fruit Garden',
+  'premium.feature.voices': '5 different narrator voices',
+  'premium.feature.reports': 'Weekly progress reports',
+  'premium.feature.themes': 'Premium themes',
+  'premium.feature.profiles': 'Up to 6 child profiles',
+  'premium.feature.cert': 'Printable certificates',
+  'premium.cta': 'Start 7-Day Free Trial',
+  'premium.monthly': 'Monthly',
+  'premium.yearly': 'Yearly',
+  'premium.lifetime': 'Family Lifetime',
+  'premium.popular': 'MOST POPULAR',
+  'premium.restore': 'Restore Purchases',
+
+  // Achievements
+  'achv.title': 'Your Star Collection!',
+  'achv.total_stars': 'Total Stars',
+  'achv.games_played': 'Games Played',
+  'achv.streak': 'Streak',
+
+  // Parents corner
+  'parents.title': 'Parents Corner',
+  'parents.progress': 'Child Progress',
+  'parents.tips': 'Education Tips',
+  'parents.recipes': 'Healthy Recipes',
+  'parents.activities': 'Activities Together',
+
+  // About
+  'about.made_with_love': 'Made with ❤️ for kids',
+};
